@@ -288,7 +288,7 @@ const LW_DICT = {
   pt: {edit:'Editar resposta',note:'Continue a partir da sua versão. A conversa original é mantida.',cancel:'Cancelar',save:'Salvar e continuar',loading:'Salvando…',open:'Abrir nova versão',ready:'Salvo',verifying:'Carregando…',reload:'Recarregar',original:'Texto da resposta',reasoning:'Texto de raciocínio',body:'Resposta',editPrompt:'Editar pergunta',retry:'Regenerar',submitPrompt:'Salvar e regenerar',working:'Processando…',promptNote:'Regenere a partir desta pergunta. A conversa original é mantida.',prev:'Versão anterior',next:'Próxima versão',switchFailed:'Falha ao trocar; tente novamente',commandMissing:'O comando do plugin não responde; verifique se o plugin está ativado',badResponse:'Resposta inesperada do plugin; tente novamente',notRetained:'Sessão não pronta; atualize e tente novamente',turnChanged:'Este turno mudou; atualize e tente novamente',turnBlocked:'Este turno não pode ser regenerado'},
 };
 
-const LW_CSS = '.lw-action{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:6px;border:none;border-radius:var(--dsw-radius-sm);background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer}.lw-action svg{width:15px;height:15px}.lw-action:disabled{opacity:.4;cursor:default}.lw-prompt-action{width:auto;padding:4px 8px;gap:4px;font-size:12px}@media(hover:hover){.lw-action:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary)}}.lw-inline{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}.lw-ring{display:inline-flex;align-items:center;gap:2px}.lw-ring-button{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;border:none;border-radius:var(--dsw-radius-sm);background:transparent;color:var(--dsw-alias-label-tertiary);font:inherit;font-size:14px;line-height:1;cursor:pointer}.lw-ring-button:disabled{opacity:.4;cursor:default}@media(hover:hover){.lw-ring-button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary)}}.lw-ring-count{font-size:12px;color:var(--dsw-alias-label-secondary);padding:0 3px}.lw-ring-error{color:var(--dsw-alias-state-error-primary);font-size:12px;font-weight:600;cursor:help;padding:0 2px}.lw-error{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dsw-alias-state-error-primary);font-size:12px;line-height:1.6}.lw-dialog{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-overlay);border:1px solid var(--dsw-alias-border-l2);border-radius:12px;width:min(720px,85vw);max-height:85vh;padding:22px;overflow:auto}.lw-dialog::backdrop{background:var(--dsw-alias-bg-base);opacity:.7}.lw-dialog h3{margin:0 0 8px;font-size:16px;font-weight:600}.lw-dialog p{color:var(--dsw-alias-label-secondary);font-size:13px;line-height:1.6;margin:0 0 12px}.lw-dialog textarea{box-sizing:border-box;width:100%;min-height:240px;resize:vertical;font:14px/1.6 monospace;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:12px}.lw-dialog textarea:focus-visible{box-shadow:0 0 0 2px var(--dsw-alias-border-l3);outline:none}.lw-status{color:var(--dsw-alias-label-secondary);font-size:12px;margin:8px 0}.lw-field{display:flex;gap:8px;margin:0 0 8px}.lw-footer{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:16px}.lw-primary,.lw-secondary{font:inherit;font-size:13px;min-height:34px;padding:0 16px;border-radius:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.lw-primary{border:0;color:var(--dsw-alias-label-primary-foreground);background:var(--dsw-alias-button-primary-fill)}.lw-primary:hover:not(:disabled){background:var(--dsw-alias-button-primary-hover)}.lw-secondary{border:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-label-secondary);background:transparent}.lw-secondary:hover:not(:disabled){color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-hover)}.lw-primary:disabled,.lw-secondary:disabled{opacity:.45;cursor:default}.lw-primary:focus-visible,.lw-secondary:focus-visible{box-shadow:0 0 0 2px var(--dsw-alias-border-l3);outline:none}.lw-field .lw-secondary{min-height:28px;padding:0 12px;font-size:12px}.lw-field .lw-secondary[aria-pressed=true]{color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l3)}';
+const LW_CSS = '.lw-action{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:6px;border:none;border-radius:var(--dsw-radius-sm);background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer}.lw-action svg{width:15px;height:15px}.lw-action:disabled{opacity:.4;cursor:default}.lw-prompt-action{width:auto;padding:4px 8px;gap:4px;font-size:12px}@media(hover:hover){.lw-action:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary)}}.lw-inline{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}.lw-ring{display:inline-flex;align-items:center;gap:2px}.lw-ring-button{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;border:none;border-radius:var(--dsw-radius-sm);background:transparent;color:var(--dsw-alias-label-tertiary);font:inherit;font-size:14px;line-height:1;cursor:pointer}.lw-ring-button:disabled{opacity:.4;cursor:default}@media(hover:hover){.lw-ring-button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary)}}.lw-ring-count{font-size:12px;color:var(--dsw-alias-label-secondary);padding:0 3px}.lw-ring-error{color:var(--dsw-alias-state-error-primary);font-size:12px;font-weight:600;cursor:help;padding:0 2px}.lw-warning{color:var(--dsw-alias-label-secondary);font-size:12px;line-height:1.5;margin:4px 0 10px;white-space:pre-wrap}.lw-error{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dsw-alias-state-error-primary);font-size:12px;line-height:1.6}.lw-dialog{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-overlay);border:1px solid var(--dsw-alias-border-l2);border-radius:12px;width:min(720px,85vw);max-height:85vh;padding:22px;overflow:auto}.lw-dialog::backdrop{background:var(--dsw-alias-bg-base);opacity:.7}.lw-dialog h3{margin:0 0 8px;font-size:16px;font-weight:600}.lw-dialog p{color:var(--dsw-alias-label-secondary);font-size:13px;line-height:1.6;margin:0 0 12px}.lw-dialog textarea{box-sizing:border-box;width:100%;min-height:240px;resize:vertical;font:14px/1.6 monospace;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:12px}.lw-dialog textarea:focus-visible{box-shadow:0 0 0 2px var(--dsw-alias-border-l3);outline:none}.lw-status{color:var(--dsw-alias-label-secondary);font-size:12px;margin:8px 0}.lw-field{display:flex;gap:8px;margin:0 0 8px}.lw-footer{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:16px}.lw-primary,.lw-secondary{font:inherit;font-size:13px;min-height:34px;padding:0 16px;border-radius:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.lw-primary{border:0;color:var(--dsw-alias-label-primary-foreground);background:var(--dsw-alias-button-primary-fill)}.lw-primary:hover:not(:disabled){background:var(--dsw-alias-button-primary-hover)}.lw-secondary{border:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-label-secondary);background:transparent}.lw-secondary:hover:not(:disabled){color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-hover)}.lw-primary:disabled,.lw-secondary:disabled{opacity:.45;cursor:default}.lw-primary:focus-visible,.lw-secondary:focus-visible{box-shadow:0 0 0 2px var(--dsw-alias-border-l3);outline:none}.lw-field .lw-secondary{min-height:28px;padding:0 12px;font-size:12px}.lw-field .lw-secondary[aria-pressed=true]{color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l3)}';
 
 window.__ModuleLoader__.load({
   id: 'dsh-last-word',
@@ -301,6 +301,19 @@ window.__ModuleLoader__.load({
         ctx.effect(() => ctx.locale.register('last-word', LW_DICT));
         const fallbackT = ctx.locale.bind('last-word');
         const L = key => (LW_DICT[ctx.locale.getSnapshot().active] || LW_DICT.en)[key] || LW_DICT.en[key] || key;
+        function rerunWarnings(plan) {
+          const zh = String(ctx.locale.getSnapshot().active || '').toLowerCase().startsWith('zh');
+          const lines = [];
+          if (plan?.tools?.length) {
+            const total = plan.tools.reduce((n, item) => n + (item.count || 1), 0);
+            const names = plan.tools.map(item => item.name + (item.count > 1 ? '×' + item.count : '')).join(', ');
+            lines.push(zh ? `本回合调用了 ${total} 次工具（${names}）。重新生成会重新执行它们，文件或命令副作用可能再次发生。` : `This turn made ${total} tool call(s) (${names}). Regenerating reruns them; file or command side effects may happen again.`);
+          }
+          if (plan?.laterTurns > 0) {
+            lines.push(zh ? `后续 ${plan.laterTurns} 个回合不会带入新版本；原对话仍完整保留。` : `Later ${plan.laterTurns} turn(s) are not carried into the new version; the original conversation stays intact.`);
+          }
+          return lines;
+        }
         const icon = paths => h('svg',{viewBox:'0 0 24 24',width:15,height:15,fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},paths);
         const PencilIcon = () => icon([h('path',{key:'p',d:'M12 20h9'}),h('path',{key:'e',d:'M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z'})]);
         const RetryIcon = () => icon([h('polyline',{key:'a',points:'23 4 23 10 17 10'}),h('path',{key:'b',d:'M20.49 15a9 9 0 1 1-2.12-9.36L23 10'})]);
@@ -561,29 +574,49 @@ window.__ModuleLoader__.load({
           const t = props.t || fallbackT;
           const [busy,setBusy]=React.useState(false);
           const [error,setError]=React.useState(''),[child,setChild]=React.useState(null);
-          const lock=React.useRef(false),generation=React.useRef(0),operation=React.useRef(null);
+          const [confirm,setConfirm]=React.useState(null);
+          const lock=React.useRef(false),generation=React.useRef(0),operation=React.useRef(null),confirmDialog=React.useRef(null);
+          React.useEffect(()=>{if(!confirm)return;confirmDialog.current?.showModal();return()=>{confirmDialog.current?.close();};},[confirm]);
           const friendly=error=>{const text=String(error?.message||error);if(/Turn unavailable|回合已不可用|回合边界/.test(text))return t('turnChanged');if(/multiple|多个输入|No single prompt/.test(text))return t('turnBlocked');return text;};
-          async function retry(){
-            if(lock.current||busy)return;lock.current=true;setBusy(true);setError('');setChild(null);
-            const g=generation.current;
+          async function runRetry(g){
             const payload={action:'retry',turnEndSeq:props.seq};
             const fingerprint=JSON.stringify(payload);
             if(operation.current?.fingerprint!==fingerprint)operation.current={fingerprint,id:crypto.randomUUID()};
+            const result=await invoke(props.sessionId,{...payload,operationId:operation.current.id});
+            if(result.sessionId)setChild(result.sessionId);
+            if(!result.ok)throw new Error([result.error,result.recovery].filter(Boolean).join('\n'));
+            treeStore.invalidate(props.sessionId);
+            if(g===generation.current){await replyEditorOpenBranch(ctx.sessions,ctx.uiWorkspace,result.sessionId,()=>g===generation.current);}
+          }
+          async function retry(){
+            if(lock.current||busy)return;lock.current=true;setBusy(true);setError('');setChild(null);
+            const g=generation.current;
             try{
-              const result=await invoke(props.sessionId,{...payload,operationId:operation.current.id});
-              if(result.sessionId)setChild(result.sessionId);
-              if(!result.ok)throw new Error([result.error,result.recovery].filter(Boolean).join('\n'));
-              treeStore.invalidate(props.sessionId);
-              if(g===generation.current){await replyEditorOpenBranch(ctx.sessions,ctx.uiWorkspace,result.sessionId,()=>g===generation.current);}
+              const plan=await invoke(props.sessionId,{action:'preview-user',turnEndSeq:props.seq});
+              if((plan.tools?.length>0)||plan.laterTurns>0){setConfirm(plan);return;}
+              await runRetry(g);
             }catch(e){setError(friendly(e));}
             finally{lock.current=false;setBusy(false);}
           }
+          async function confirmRetry(){
+            if(!confirm)return;setConfirm(null);
+            if(lock.current||busy)return;lock.current=true;setBusy(true);setError('');setChild(null);
+            const g=generation.current;
+            try{await runRetry(g);}catch(e){setError(friendly(e));}finally{lock.current=false;setBusy(false);}
+          }
+          const warnings=confirm?rerunWarnings(confirm):[];
           return h(React.Fragment,null,
             h('div',{className:'lw-inline'},
               h(VersionRing,{sessionId:props.sessionId,turn:props.turn,t}),
               h('button',{type:'button',className:'lw-action',onClick:retry,disabled:busy,title:t('retry'),'aria-label':t('retry'),'data-action-ongoing':busy?'true':undefined},h(RetryIcon)),
               error&&h('span',{role:'alert',className:'lw-error'},error),
-              child&&h('button',{type:'button',className:'lw-secondary',onClick:()=>ctx.uiWorkspace.openSession(child)},t('open'))));
+              child&&h('button',{type:'button',className:'lw-secondary',onClick:()=>ctx.uiWorkspace.openSession(child)},t('open'))),
+            confirm&&h('dialog',{ref:confirmDialog,className:'lw-dialog',onCancel:e=>{e.preventDefault();setConfirm(null);}},
+              h('h3',null,t('retry')),
+              warnings.map((line,i)=>h('p',{key:i,className:'lw-warning',role:'note'},line)),
+              h('div',{className:'lw-footer'},
+                h('button',{className:'lw-secondary',type:'button',onClick:()=>setConfirm(null)},t('cancel')),
+                h('button',{className:'lw-primary',type:'button',onClick:confirmRetry},t('retry')))));
         }
         function PromptEditor(props) {
           const t = props.t || fallbackT;
@@ -626,6 +659,7 @@ window.__ModuleLoader__.load({
             opened&&h('dialog',{ref:dialog,className:'lw-dialog','aria-label':t('editPrompt'),onCancel:e=>{e.preventDefault();close();}},
               h('h3',null,t('editPrompt')),
               h('p',null,t('promptNote')),
+              plan&&rerunWarnings(plan).map((line,i)=>h('p',{key:i,className:'lw-warning',role:'note'},line)),
               busy&&!plan&&h('p',{role:'status',className:'lw-status'},t('working')),
               h('textarea',{'aria-label':t('editPrompt'),value:draft,maxLength:60000,disabled:busy||!plan||!!child,autoFocus:true,
                 onChange:e=>setDraft(e.target.value),

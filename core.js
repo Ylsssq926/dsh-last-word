@@ -151,6 +151,28 @@ export function locateUser(events, messageId) {
   const event = userHit(events,messageId);
   return {event,text:event.data.content.filter(b=>b.type==='text').map(b=>b.text).join('\n\n')};
 }
+const MUTATING_TOOL = /^(write|edit|apply_patch|bash|pwsh|shell|terminal[_-]|job[_-]|schedule[_-]|goal[_-]|str_replace_editor|multi_edit|create_file|delete_file|move_file|rename|copy|exec_|run_|send_)/i;
+// Summarize tool activity in the truncated turn so the UI can warn before
+// regenerating. Events are the authoritative source; assistant message
+// tool-call blocks are used only when the log carries no tool/call events.
+export function summarizeTools(events, startSeq, endSeq) {
+  const counts = new Map();
+  const add = name => { if (typeof name === 'string' && name) counts.set(name, (counts.get(name) || 0) + 1); };
+  let sawCallEvent = false;
+  for (const event of events) {
+    if (typeof event.seq !== 'number' || event.seq <= startSeq || event.seq >= endSeq) continue;
+    if (event.type === 'tool/call' && event.data?.name) { sawCallEvent = true; add(event.data.name); }
+  }
+  if (!sawCallEvent) {
+    for (const event of events) {
+      if (typeof event.seq !== 'number' || event.seq <= startSeq || event.seq >= endSeq) continue;
+      if (event.type !== 'assistant/message') continue;
+      for (const block of event.data?.message?.content || []) if (block.type === 'tool-call' && block.name) add(block.name);
+    }
+  }
+  const tools = [...counts.entries()].map(([name, count]) => ({ name, count }));
+  return { tools, mutating: tools.filter(tool => MUTATING_TOOL.test(tool.name)).map(tool => tool.name) };
+}
 export function planRerun(snapshot, {mode, messageId, turnEndSeq, turn}) {
   if (!['edit','retry','reroll'].includes(mode)) throw new Error('未知重跑操作 / Unknown rerun operation');
   const {events} = snapshot;

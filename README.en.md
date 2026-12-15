@@ -31,7 +31,7 @@ You don't. Edit the reply directly — tool records stay intact and the conversa
 ## Features
 
 - **Edit reply** — the edit-reply action beside the reply. Body and reasoning text are both editable; saving creates a new version with the full tool record carried over. `Ctrl / Cmd + Enter` saves, `Esc` cancels.
-- **Edit prompt** — the edit-prompt action beside the user message. If the generation goes off track, change the prompt and restart immediately — the old reply stops on its own, no waiting for it to finish.
+- **Edit prompt** — the edit-prompt action beside the user message. Edit and regenerate in a new version; before submitting, the dialog notes this turn's tool calls and that rerunning them may repeat file or command side effects.
 - **Regenerate** — retry icon at the turn tail. Same prompt, run the turn again.
 - **Switch versions** — ‹n/m› under the turn. Every edit is a version; switch back if you mess up, archived ones included. One sidebar entry per conversation, so it never gets cluttered.
 

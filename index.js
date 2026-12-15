@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { foldSurface } from '@deepseek-ai/dsh-session-store';
-import { branchAsAssistant, branchAsUser, locateForRead, locateUser, planRerun, planPreserve, familyFromRecords, ownVersionMarker, stopFamilyTurns } from './core.js';
+import { branchAsAssistant, branchAsUser, locateForRead, locateUser, planRerun, planPreserve, familyFromRecords, ownVersionMarker, stopFamilyTurns, summarizeTools } from './core.js';
 export const name = 'last-word';
 export const inject = ['commands', 'tools', 'sessionQuery', 'sessionPersistence', 'agents', 'sessions', 'workspaceRegistry', 'agentPresets'];
 function probe() {
@@ -91,8 +91,9 @@ function makeEditor(ctx) {
           plan = planRerun(snapshot,{mode:'retry',turnEndSeq:input.turnEndSeq});
         }
         let preserve;
+        const tools = summarizeTools(snapshot.events, plan.start.seq, plan.end.seq);
         try { preserve={ok:true,laterTurns:planPreserve(snapshot.events,plan.end.seq).length}; } catch(e) { preserve={ok:false,error:e.message}; }
-        return {ok:true,turn:plan.start.data.turn,text:plan.original,turnEndSeq:plan.end.seq,laterTurns:plan.laterTurns,latest:plan.latest,model:plan.config.model,attachments:plan.user.data.content.filter(b=>b.type==='image'||b.type==='file').length,preserve};
+        return {ok:true,turn:plan.start.data.turn,text:plan.original,turnEndSeq:plan.end.seq,laterTurns:plan.laterTurns,latest:plan.latest,model:plan.config.model,attachments:plan.user.data.content.filter(b=>b.type==='image'||b.type==='file').length,tools:tools.tools,mutatingTools:tools.mutating,preserve};
       }
       const pinnedRerun = ['edit-user','retry','reroll'].includes(input.action) && Number.isSafeInteger(input.turnEndSeq) && input.turnEndSeq >= 0;
       if (!pinnedRerun && input.action !== 'reroll' && typeof input.messageId !== 'string') throw new Error('缺少消息 ID / Missing message ID');

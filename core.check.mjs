@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createSession, restoreSession, SESSION_FORMAT_VERSION } from './.test-session.mjs';
-import { branchAsAssistant, locate } from './core.js';
+import { branchAsAssistant, locate, summarizeTools } from './core.js';
 
 function fixture() {
   const events = [];
@@ -98,4 +98,13 @@ const twoReplies = { events: [], session: { id: 'two', cwd: 'C:\\tmp' } };
   add('turn/end', { turn: 1, reason: { kind: 'completed' } });
 }
 await assert.rejects(() => branchAsAssistant({ ...deps, readSession: async () => twoReplies }, 'two', 'first', '改第一段', '第一段'), /回合末尾/);
-console.log('Assistant branch checks passed: canonical creation and restore, exact text, no extra user message, stale/complex rejection, failure disposal, gappy real-log editing, non-final rejection.');
+const toolSummary = summarizeTools([
+  { type: 'turn/start', seq: 0 },
+  { type: 'tool/call', seq: 1, data: { name: 'read' } },
+  { type: 'tool/call', seq: 2, data: { name: 'write' } },
+  { type: 'tool/call', seq: 3, data: { name: 'write' } },
+  { type: 'turn/end', seq: 4 },
+], 0, 4);
+assert.deepEqual(toolSummary.tools, [{ name: 'read', count: 1 }, { name: 'write', count: 2 }]);
+assert.deepEqual(toolSummary.mutating, ['write']);
+console.log('Assistant branch checks passed: canonical creation and restore, exact text, no extra user message, stale/complex rejection, failure disposal, gappy real-log editing, non-final rejection, rerun tool summary.');

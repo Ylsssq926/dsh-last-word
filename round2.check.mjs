@@ -39,7 +39,7 @@ const read=await call({action:'read-user',messageId:'u1'});
 assert.equal(JSON.parse(read.text).text,'Question 1\n\nMore');
 const preview=await call({action:'preview-user',turnEndSeq:6});
 assert.equal(preview.kind,'success');
-assert.deepEqual(JSON.parse(preview.text),{ok:true,turn:1,text:'Question 1\n\nMore',turnEndSeq:6,laterTurns:1,latest:false,model:'m1',attachments:0,preserve:{ok:true,laterTurns:1}});
+assert.deepEqual(JSON.parse(preview.text),{ok:true,turn:1,text:'Question 1\n\nMore',turnEndSeq:6,laterTurns:1,latest:false,model:'m1',attachments:0,tools:[],mutatingTools:[],preserve:{ok:true,laterTurns:1}});
 const previewByMessage=await call({action:'preview-user',messageId:'u1'});
 assert.equal(previewByMessage.kind,'success');
 assert.deepEqual(JSON.parse(previewByMessage.text),JSON.parse(preview.text));
