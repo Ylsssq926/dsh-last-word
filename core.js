@@ -88,6 +88,18 @@ function locateEvent(events, messageId) {
 function fieldText(event, field) {
   return event.data.message.content.filter(b => b.type === field).map(b => b.text).join('\n\n');
 }
+// Structural "settled final reply" check: the reply must be the last appended
+// assistant message before its turn/end (irrespective of ignorable events or
+// seq gaps in real logs), and its step closer must exist between them.
+// Returns the step/end to carry into the seed, synthesizing one when the log
+// lacks it instead of rejecting an otherwise-final reply.
+function stepEndBetween(events, targetEvent, turnEnd, turn, step) {
+  const inside = e => e.seq > targetEvent.seq && e.seq < turnEnd.seq && e.data?.turn === turn;
+  if (events.some(e => e.type === 'assistant/message' && e.surfaceOp === 'append' && inside(e))) return null;
+  return events.find(e => e.type === 'step/end' && inside(e) && (step === undefined || e.data.step === step))
+    ?? events.find(e => e.type === 'step/end' && inside(e))
+    ?? { type: 'step/end', seq: turnEnd.seq - 1, time: targetEvent.time, data: { turn, step: step ?? 1 } };
+}
 export function locate(events, messageId, field = 'text') {
   if (field !== 'text' && field !== 'reasoning') throw new Error('未知编辑字段 / Unknown editable field');
   const event = locateEvent(events, messageId);
@@ -209,13 +221,17 @@ export async function branchAsUser(deps, sessionId, messageId, text, expectedTex
     baseStart = plan.start; baseUser = plan.user; baseConfig = plan.config;
   }
   const content = cloneUser((mode === 'edit' ? baseUser : user).data,deps.uuid,mode === 'edit' ? text : undefined);
-  const prefix = base.events.slice(0,baseStart.seq);
+  const cut = base.events.indexOf(baseStart);
+  const prefix = cut >= 0 ? base.events.slice(0, cut) : base.events.slice(0,baseStart.seq);
   const preset = prefix.findLast(e=>e.type==='agent-preset/selected')?.data.agentPreset ?? base.session.agentPreset;
   signal?.throwIfAborted();
   const childId = `session-${deps.uuid()}`;
-  const seed = [...prefix,
-    {type:'session/end-seed',seq:prefix.length,time:Date.now(),data:{inherited:true}},
-    versionMarker({childId,attachId,operation:mode,targetTurn:turn,targetEventSeq:baseUser.seq,before:original,...(mode==='edit'?{after:text}:{}),id:deps.uuid(),seq:prefix.length+1,time:Date.now()})];
+  const nextSeq = (prefix.at(-1)?.seq ?? -1) + 1;
+  const seed = [...prefix.map(e => ({ ...e })),
+    {type:'session/end-seed',seq:nextSeq,time:Date.now(),data:{inherited:true}},
+    versionMarker({childId,attachId,operation:mode,targetTurn:turn,targetEventSeq:baseUser.seq,before:original,...(mode==='edit'?{after:text}:{}),id:deps.uuid(),seq:nextSeq+1,time:Date.now()})];
+  // dsh-session requires seed events contiguous from 0; renumber defensively.
+  seed.forEach((e, i) => { e.seq = i; });
   let child;
   try { child = await deps.create({sessionId:childId,seed,inheritedEventCount:prefix.length,meta:{isSeeded:true,parentSession:attachId,...(base.session.cwd?{cwd:base.session.cwd}:{}),...(preset?{agentPreset:preset}:{})},agentOptions:{provider:baseConfig.provider,model:baseConfig.model,...(baseConfig.maxTokens===undefined?{}:{maxTokens:baseConfig.maxTokens}),...(baseConfig.reasoningEffort===undefined?{}:{reasoningEffort:baseConfig.reasoningEffort})},signal}); }
   catch(error) { return {ok:false,accepted:false,error:String(error?.message ?? error),recovery:'原对话没有改动，可以再试一次 / Original conversation unchanged; try again'}; }
@@ -254,8 +270,8 @@ export async function branchAsAssistant(deps, sessionId, messageId, text, expect
   // Earlier steps and their real tool records stay in the inherited prefix.
   // Only the settled final text response is replaced, so no tools are replayed here.
   const {turn,step} = target.event.data;
-  const stepEnd = events.find(e => e.type === 'step/end' && e.seq > target.event.seq && e.data.turn === turn && e.data.step === step);
-  if (stepEnd?.type !== 'step/end' || stepEnd.data.turn !== turn || stepEnd.data.step !== step || stepEnd.seq >= turnEnd.seq) throw new Error('只能编辑回合末尾的最终回复 / Only the final reply of a turn can be edited');
+  const stepEnd = stepEndBetween(events, target.event, turnEnd, turn, step);
+  if (!stepEnd) throw new Error('只能编辑回合末尾的最终回复 / Only the final reply of a turn can be edited');
   // Repeated edits of the same reply hang off the original session, not the
   // previous edit, so the version ring stays one family instead of a chain.
   const attachId = await resolveAttachSession(deps.readSession, sessionId, turn);
@@ -265,21 +281,25 @@ export async function branchAsAssistant(deps, sessionId, messageId, text, expect
     try { baseTarget = locate(base.events, messageId, field); }
     catch { baseTarget = finalReplyOfTurn(base.events, turn, field); }
     baseTurnEnd = base.events.find(e => e.type === 'turn/end' && e.seq > baseTarget.event.seq && e.data.turn === turn);
-    baseStepEnd = base.events.find(e => e.type === 'step/end' && e.seq > baseTarget.event.seq && e.data.turn === turn && e.data.step === baseTarget.event.data.step);
-    if (!baseTurnEnd || baseTurnEnd.data.reason.kind !== 'completed' || baseStepEnd?.type !== 'step/end' || baseStepEnd.data.turn !== turn || baseStepEnd.data.step !== baseTarget.event.data.step || baseStepEnd.seq >= baseTurnEnd.seq) throw new Error('只能编辑回合末尾的最终回复 / Only the final reply of a turn can be edited');
+    baseStepEnd = baseTurnEnd ? stepEndBetween(base.events, baseTarget.event, baseTurnEnd, turn, baseTarget.event.data.step) : null;
+    if (!baseTurnEnd || baseTurnEnd.data.reason.kind !== 'completed' || !baseStepEnd) throw new Error('只能编辑回合末尾的最终回复 / Only the final reply of a turn can be edited');
   }
   const childId = `session-${deps.uuid()}`;
-  const prefix = base.events.slice(0,baseTarget.event.seq);
+  const cut = base.events.indexOf(baseTarget.event);
+  const prefix = cut >= 0 ? base.events.slice(0, cut) : base.events.slice(0,baseTarget.event.seq);
   const assistant = structuredClone(baseTarget.event.data.message);
   assistant.id = deps.uuid();
   assistant.content = field === 'text' ? [{type:'text',text}] : [{type:'reasoning',text}, ...assistant.content.filter(block => block.type === 'text')];
   delete assistant.source.replayState;
   const seq = prefix.length;
-  const seed = [...prefix,
-    {type:'session/end-seed',seq,time:baseTarget.event.time,data:{inherited:true}},
-    {type:'assistant/message',seq:seq+1,time:baseTarget.event.time,data:{turn,step:baseTarget.event.data.step,message:assistant,stream:[]},surfaceOp:'append'},
-    {...baseStepEnd,seq:seq+2}, {...baseTurnEnd,seq:seq+3},
-    versionMarker({childId,attachId,operation:'edit-reply',targetTurn:turn,targetEventSeq:baseTarget.event.seq,before:target.text,after:text,id:deps.uuid(),seq:seq+4,time:Date.now()})];
+  const nextSeq = (prefix.at(-1)?.seq ?? -1) + 1;
+  const seed = [...prefix.map(e => ({ ...e })),
+    {type:'session/end-seed',seq:nextSeq,time:baseTarget.event.time,data:{inherited:true}},
+    {type:'assistant/message',seq:nextSeq+1,time:baseTarget.event.time,data:{turn,step:baseTarget.event.data.step,message:assistant,stream:[]},surfaceOp:'append'},
+    {...baseStepEnd,seq:nextSeq+2}, {...baseTurnEnd,seq:nextSeq+3},
+    versionMarker({childId,attachId,operation:'edit-reply',targetTurn:turn,targetEventSeq:baseTarget.event.seq,before:target.text,after:text,id:deps.uuid(),seq:nextSeq+4,time:Date.now()})];
+  // dsh-session requires seed events contiguous from 0; renumber defensively.
+  seed.forEach((e, i) => { e.seq = i; });
   const config = prefix.findLast(e => e.type === 'request/header')?.data.header.config ?? assistant.source;
   if (!config.provider || !config.model) throw new Error('无法解析模型 / Cannot resolve model');
   const preset = prefix.findLast(e => e.type === 'agent-preset/selected')?.data.agentPreset ?? base.session.agentPreset;

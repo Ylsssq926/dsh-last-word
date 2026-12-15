@@ -1,6 +1,6 @@
 import './round1.check.mjs';
 import assert from 'node:assert/strict';
-import {Session,SESSION_FORMAT_VERSION} from '@deepseek-ai/dsh-session';
+import {createSession,SESSION_FORMAT_VERSION} from './.test-session.mjs';
 import {apply} from './index.js';
 
 const events=[];
@@ -25,7 +25,7 @@ const ctx={
   agents:{create:async options=>{
     request=options;
     log.push('create');
-    const session=Session.create(options.sessionId,options.seed,{version:SESSION_FORMAT_VERSION,id:options.sessionId,createdAt:1,...options.meta},options.inheritedEventCount);
+    const session=createSession(options.sessionId,options.seed,{version:SESSION_FORMAT_VERSION,id:options.sessionId,createdAt:1,...options.meta},options.inheritedEventCount);
     child={session,inbox:{nextTurn:[{id:'inherited'}],nextStep:[],clear(){this.nextTurn=[];log.push('clear');}},followup(message){assert.deepEqual(this.inbox.nextTurn,[]);output=message;queued.push(message);log.push('followup');}};
     await options.setup({},child);
     return {agent:child,dispose:async()=>{log.push('dispose');}};
@@ -40,6 +40,9 @@ assert.equal(JSON.parse(read.text).text,'Question 1\n\nMore');
 const preview=await call({action:'preview-user',turnEndSeq:6});
 assert.equal(preview.kind,'success');
 assert.deepEqual(JSON.parse(preview.text),{ok:true,turn:1,text:'Question 1\n\nMore',turnEndSeq:6,laterTurns:1,latest:false,model:'m1',attachments:0,preserve:{ok:true,laterTurns:1}});
+const previewByMessage=await call({action:'preview-user',messageId:'u1'});
+assert.equal(previewByMessage.kind,'success');
+assert.deepEqual(JSON.parse(previewByMessage.text),JSON.parse(preview.text));
 assert.deepEqual(log,[]);
 const oldPreview=await call({action:'retry',turnEndSeq:6,laterTurns:0,operationId:'old-preview-01'});
 assert.equal(oldPreview.kind,'error');assert.match(oldPreview.text,/重新预览/);assert.deepEqual(log,[]);

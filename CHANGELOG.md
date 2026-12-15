@@ -1,5 +1,15 @@
 # 更新日志 · Changelog
 
+## 0.3.2 — 2026-12-15
+
+### 兼容
+- DSH `^0.3.0-rc.2`：`foldSurface` 迁移到 `@deepseek-ai/dsh-session-store`，测试切换到 0.3 的 `Session.fromData` / `ArraySessionData` / `checkSessionLog`。
+
+### 交互
+- 「编辑提问」迁到用户消息旁的 `conversation.chat.user-actions`，改用消息图标并显示文字标签；回合末尾只保留版本环和重新生成，避免与「编辑回复」混淆。
+- 幂等操作缓存改为有界 LRU（200 条），长期使用不再触发「操作记录已满」。
+- 版本标记缓存键加入最后事件的 seq/time，避免同长度替换命中旧缓存。
+
 ## 0.3.1 — 2026-11-15
 
 ### 修复

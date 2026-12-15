@@ -288,7 +288,7 @@ const LW_DICT = {
   pt: {edit:'Editar resposta',note:'Continue a partir da sua versão. A conversa original é mantida.',cancel:'Cancelar',save:'Salvar e continuar',loading:'Salvando…',open:'Abrir nova versão',ready:'Salvo',verifying:'Carregando…',reload:'Recarregar',original:'Texto da resposta',reasoning:'Texto de raciocínio',body:'Resposta',editPrompt:'Editar pergunta',retry:'Regenerar',submitPrompt:'Salvar e regenerar',working:'Processando…',promptNote:'Regenere a partir desta pergunta. A conversa original é mantida.',prev:'Versão anterior',next:'Próxima versão',switchFailed:'Falha ao trocar; tente novamente',commandMissing:'O comando do plugin não responde; verifique se o plugin está ativado',badResponse:'Resposta inesperada do plugin; tente novamente',notRetained:'Sessão não pronta; atualize e tente novamente',turnChanged:'Este turno mudou; atualize e tente novamente',turnBlocked:'Este turno não pode ser regenerado'},
 };
 
-const LW_CSS = '.lw-action{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:6px;border:none;border-radius:var(--dsw-radius-sm);background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer}.lw-action svg{width:15px;height:15px}.lw-action:disabled{opacity:.4;cursor:default}@media(hover:hover){.lw-action:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary)}}.lw-inline{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}.lw-ring{display:inline-flex;align-items:center;gap:2px}.lw-ring-button{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;border:none;border-radius:var(--dsw-radius-sm);background:transparent;color:var(--dsw-alias-label-tertiary);font:inherit;font-size:14px;line-height:1;cursor:pointer}.lw-ring-button:disabled{opacity:.4;cursor:default}@media(hover:hover){.lw-ring-button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary)}}.lw-ring-count{font-size:12px;color:var(--dsw-alias-label-secondary);padding:0 3px}.lw-ring-error{color:var(--dsw-alias-state-error-primary);font-size:12px;font-weight:600;cursor:help;padding:0 2px}.lw-error{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dsw-alias-state-error-primary);font-size:12px;line-height:1.6}.lw-dialog{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-overlay);border:1px solid var(--dsw-alias-border-l2);border-radius:12px;width:min(720px,85vw);max-height:85vh;padding:22px;overflow:auto}.lw-dialog::backdrop{background:var(--dsw-alias-bg-base);opacity:.7}.lw-dialog h3{margin:0 0 8px;font-size:16px;font-weight:600}.lw-dialog p{color:var(--dsw-alias-label-secondary);font-size:13px;line-height:1.6;margin:0 0 12px}.lw-dialog textarea{box-sizing:border-box;width:100%;min-height:240px;resize:vertical;font:14px/1.6 monospace;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:12px}.lw-dialog textarea:focus-visible{box-shadow:0 0 0 2px var(--dsw-alias-border-l3);outline:none}.lw-status{color:var(--dsw-alias-label-secondary);font-size:12px;margin:8px 0}.lw-field{display:flex;gap:8px;margin:0 0 8px}.lw-footer{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:16px}.lw-primary,.lw-secondary{font:inherit;font-size:13px;min-height:34px;padding:0 16px;border-radius:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.lw-primary{border:0;color:var(--dsw-alias-label-primary-foreground);background:var(--dsw-alias-button-primary-fill)}.lw-primary:hover:not(:disabled){background:var(--dsw-alias-button-primary-hover)}.lw-secondary{border:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-label-secondary);background:transparent}.lw-secondary:hover:not(:disabled){color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-hover)}.lw-primary:disabled,.lw-secondary:disabled{opacity:.45;cursor:default}.lw-primary:focus-visible,.lw-secondary:focus-visible{box-shadow:0 0 0 2px var(--dsw-alias-border-l3);outline:none}.lw-field .lw-secondary{min-height:28px;padding:0 12px;font-size:12px}.lw-field .lw-secondary[aria-pressed=true]{color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l3)}';
+const LW_CSS = '.lw-action{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:6px;border:none;border-radius:var(--dsw-radius-sm);background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer}.lw-action svg{width:15px;height:15px}.lw-action:disabled{opacity:.4;cursor:default}.lw-prompt-action{width:auto;padding:4px 8px;gap:4px;font-size:12px}@media(hover:hover){.lw-action:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary)}}.lw-inline{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}.lw-ring{display:inline-flex;align-items:center;gap:2px}.lw-ring-button{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;border:none;border-radius:var(--dsw-radius-sm);background:transparent;color:var(--dsw-alias-label-tertiary);font:inherit;font-size:14px;line-height:1;cursor:pointer}.lw-ring-button:disabled{opacity:.4;cursor:default}@media(hover:hover){.lw-ring-button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary)}}.lw-ring-count{font-size:12px;color:var(--dsw-alias-label-secondary);padding:0 3px}.lw-ring-error{color:var(--dsw-alias-state-error-primary);font-size:12px;font-weight:600;cursor:help;padding:0 2px}.lw-error{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dsw-alias-state-error-primary);font-size:12px;line-height:1.6}.lw-dialog{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-overlay);border:1px solid var(--dsw-alias-border-l2);border-radius:12px;width:min(720px,85vw);max-height:85vh;padding:22px;overflow:auto}.lw-dialog::backdrop{background:var(--dsw-alias-bg-base);opacity:.7}.lw-dialog h3{margin:0 0 8px;font-size:16px;font-weight:600}.lw-dialog p{color:var(--dsw-alias-label-secondary);font-size:13px;line-height:1.6;margin:0 0 12px}.lw-dialog textarea{box-sizing:border-box;width:100%;min-height:240px;resize:vertical;font:14px/1.6 monospace;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:12px}.lw-dialog textarea:focus-visible{box-shadow:0 0 0 2px var(--dsw-alias-border-l3);outline:none}.lw-status{color:var(--dsw-alias-label-secondary);font-size:12px;margin:8px 0}.lw-field{display:flex;gap:8px;margin:0 0 8px}.lw-footer{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:16px}.lw-primary,.lw-secondary{font:inherit;font-size:13px;min-height:34px;padding:0 16px;border-radius:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.lw-primary{border:0;color:var(--dsw-alias-label-primary-foreground);background:var(--dsw-alias-button-primary-fill)}.lw-primary:hover:not(:disabled){background:var(--dsw-alias-button-primary-hover)}.lw-secondary{border:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-label-secondary);background:transparent}.lw-secondary:hover:not(:disabled){color:var(--dsw-alias-label-primary);background:var(--dsw-alias-interactive-bg-hover)}.lw-primary:disabled,.lw-secondary:disabled{opacity:.45;cursor:default}.lw-primary:focus-visible,.lw-secondary:focus-visible{box-shadow:0 0 0 2px var(--dsw-alias-border-l3);outline:none}.lw-field .lw-secondary{min-height:28px;padding:0 12px;font-size:12px}.lw-field .lw-secondary[aria-pressed=true]{color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l3)}';
 
 window.__ModuleLoader__.load({
   id: 'dsh-last-word',
@@ -304,6 +304,7 @@ window.__ModuleLoader__.load({
         const icon = paths => h('svg',{viewBox:'0 0 24 24',width:15,height:15,fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},paths);
         const PencilIcon = () => icon([h('path',{key:'p',d:'M12 20h9'}),h('path',{key:'e',d:'M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z'})]);
         const RetryIcon = () => icon([h('polyline',{key:'a',points:'23 4 23 10 17 10'}),h('path',{key:'b',d:'M20.49 15a9 9 0 1 1-2.12-9.36L23 10'})]);
+        const PromptIcon = () => icon([h('path',{key:'a',d:'M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7'}),h('path',{key:'b',d:'M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z'})]);
         async function invoke(sessionId, payload) {
           const scoped = ctx.sessions.scope(sessionId);
           if (!scoped) throw new Error(L('notRetained'));
@@ -558,6 +559,34 @@ window.__ModuleLoader__.load({
         }
         function RerunEditor(props) {
           const t = props.t || fallbackT;
+          const [busy,setBusy]=React.useState(false);
+          const [error,setError]=React.useState(''),[child,setChild]=React.useState(null);
+          const lock=React.useRef(false),generation=React.useRef(0),operation=React.useRef(null);
+          const friendly=error=>{const text=String(error?.message||error);if(/Turn unavailable|回合已不可用|回合边界/.test(text))return t('turnChanged');if(/multiple|多个输入|No single prompt/.test(text))return t('turnBlocked');return text;};
+          async function retry(){
+            if(lock.current||busy)return;lock.current=true;setBusy(true);setError('');setChild(null);
+            const g=generation.current;
+            const payload={action:'retry',turnEndSeq:props.seq};
+            const fingerprint=JSON.stringify(payload);
+            if(operation.current?.fingerprint!==fingerprint)operation.current={fingerprint,id:crypto.randomUUID()};
+            try{
+              const result=await invoke(props.sessionId,{...payload,operationId:operation.current.id});
+              if(result.sessionId)setChild(result.sessionId);
+              if(!result.ok)throw new Error([result.error,result.recovery].filter(Boolean).join('\n'));
+              treeStore.invalidate(props.sessionId);
+              if(g===generation.current){await replyEditorOpenBranch(ctx.sessions,ctx.uiWorkspace,result.sessionId,()=>g===generation.current);}
+            }catch(e){setError(friendly(e));}
+            finally{lock.current=false;setBusy(false);}
+          }
+          return h(React.Fragment,null,
+            h('div',{className:'lw-inline'},
+              h(VersionRing,{sessionId:props.sessionId,turn:props.turn,t}),
+              h('button',{type:'button',className:'lw-action',onClick:retry,disabled:busy,title:t('retry'),'aria-label':t('retry'),'data-action-ongoing':busy?'true':undefined},h(RetryIcon)),
+              error&&h('span',{role:'alert',className:'lw-error'},error),
+              child&&h('button',{type:'button',className:'lw-secondary',onClick:()=>ctx.uiWorkspace.openSession(child)},t('open'))));
+        }
+        function PromptEditor(props) {
+          const t = props.t || fallbackT;
           const [opened,setOpened]=React.useState(false),[busy,setBusy]=React.useState(false);
           const [plan,setPlan]=React.useState(null),[draft,setDraft]=React.useState('');
           const [error,setError]=React.useState(''),[child,setChild]=React.useState(null);
@@ -566,9 +595,9 @@ window.__ModuleLoader__.load({
           React.useEffect(()=>{if(!opened)return;dialog.current?.showModal();return()=>{dialog.current?.close();trigger.current?.focus();};},[opened]);
           React.useEffect(()=>()=>{generation.current++;},[]);
           const friendly=error=>{const text=String(error?.message||error);if(/Turn unavailable|回合已不可用|回合边界/.test(text))return t('turnChanged');if(/multiple|多个输入|No single prompt/.test(text))return t('turnBlocked');return text;};
-          async function load(){return invoke(props.sessionId,{action:'preview-user',turnEndSeq:props.seq});}
-          async function run(p,action,generationToken=undefined){
-            const payload={action,turnEndSeq:p.turnEndSeq,laterTurns:p.laterTurns,...(action==='edit-user'?{text:draft,expectedText:p.text}:{})};
+          async function load(){return invoke(props.sessionId,{action:'preview-user',messageId:props.messageId});}
+          async function run(generationToken=undefined){
+            const payload={action:'edit-user',messageId:props.messageId,laterTurns:plan.laterTurns,text:draft,expectedText:plan.text};
             const fingerprint=JSON.stringify(payload);
             if(operation.current?.fingerprint!==fingerprint)operation.current={fingerprint,id:crypto.randomUUID()};
             const result=await invoke(props.sessionId,{...payload,operationId:operation.current.id});
@@ -585,27 +614,15 @@ window.__ModuleLoader__.load({
             catch(e){if(g===generation.current)setError(friendly(e));}
             finally{if(g===generation.current)setBusy(false);}
           }
-          async function retry(){
-            if(lock.current||busy)return;lock.current=true;setBusy(true);setError('');setChild(null);
-            const g=generation.current;
-            try{await run({turnEndSeq:props.seq},'retry',g);}
-            catch(e){setError(friendly(e));}
-            finally{lock.current=false;setBusy(false);}
-          }
           const canSubmit=busy===false&&!!plan&&!!draft.trim()&&draft!==plan.text&&!child;
           async function submit(){
             if(lock.current||!canSubmit)return;lock.current=true;setBusy(true);setError('');
-            try{await run(plan,'edit-user',generation.current);}catch(e){setError(friendly(e));}finally{lock.current=false;setBusy(false);}
+            try{await run(generation.current);}catch(e){setError(friendly(e));}finally{lock.current=false;setBusy(false);}
           }
           function close(){if(!lock.current){generation.current++;setBusy(false);setOpened(false);}}
           return h(React.Fragment,null,
             h('style',null,LW_CSS),
-            h('div',{className:'lw-inline'},
-              h(VersionRing,{sessionId:props.sessionId,turn:props.turn,t}),
-              h('button',{type:'button',ref:trigger,className:'lw-action',onClick:begin,disabled:busy,title:t('editPrompt'),'aria-label':t('editPrompt')},h(PencilIcon)),
-              h('button',{type:'button',className:'lw-action',onClick:retry,disabled:busy,title:t('retry'),'aria-label':t('retry')},h(RetryIcon)),
-              !opened&&error&&h('span',{role:'alert',className:'lw-error'},error),
-              !opened&&child&&h('button',{type:'button',className:'lw-secondary',onClick:()=>ctx.uiWorkspace.openSession(child)},t('open'))),
+            h('button',{type:'button',ref:trigger,className:'lw-action lw-prompt-action',onClick:begin,disabled:busy,title:t('editPrompt'),'aria-label':t('editPrompt'),'data-action-ongoing':busy?'true':undefined},h(PromptIcon),h('span',null,t('editPrompt'))),
             opened&&h('dialog',{ref:dialog,className:'lw-dialog','aria-label':t('editPrompt'),onCancel:e=>{e.preventDefault();close();}},
               h('h3',null,t('editPrompt')),
               h('p',null,t('promptNote')),
@@ -621,6 +638,7 @@ window.__ModuleLoader__.load({
         }
         ctx.slots.inject('conversation.chat.turnTail',()=>ctx.slots.register({name:'conversation.chat.turnTail',id:'reply-editor-turn-actions',order:30,locale:'last-word'},RerunEditor));
         ctx.slots.inject('conversation.chat.assistant-actions',()=>ctx.slots.register({name:'conversation.chat.assistant-actions',id:'reply-branch-editor',order:20,locale:'last-word'},Editor));
+        ctx.slots.inject('conversation.chat.user-actions',()=>ctx.slots.register({name:'conversation.chat.user-actions',id:'last-word-prompt-editor',order:20,locale:'last-word'},PromptEditor));
       },
     };
   },

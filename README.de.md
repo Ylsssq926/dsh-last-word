@@ -7,7 +7,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Apache-2.0"></a>
   <a href="https://github.com/Ylsssq926/dsh-last-word/releases"><img src="https://img.shields.io/github/v/release/Ylsssq926/dsh-last-word?color=brightgreen" alt="release"></a>
-  <img src="https://img.shields.io/badge/DSH-%E2%89%A50.2.2--rc.1-orange.svg" alt="DSH ≥0.2.2-rc.1">
+  <img src="https://img.shields.io/badge/DSH-%E2%89%A50.3.0--rc.2-orange.svg" alt="DSH ≥0.3.0-rc.2">
   <img src="https://img.shields.io/badge/tests-9%2F9-success.svg" alt="tests 9/9">
   <img src="https://img.shields.io/badge/i18n-8%20languages-purple.svg" alt="8 languages">
   <a href="https://github.com/Ylsssq926/dsh-last-word/stargazers"><img src="https://img.shields.io/github/stars/Ylsssq926/dsh-last-word?style=flat" alt="stars"></a>
@@ -65,7 +65,7 @@ dsh plugin --profile web add link:/absoluter/pfad/zu/model-response-editor
 
 ## Kompatibilität
 
-- DSH `>=0.2.2-rc.1 <0.3.0`, Web und Desktop.
+- DSH `^0.3.0-rc.2`, Web und Desktop.
 - Oberflächensprachen: 中文, English, 日本語, Español, Français, Deutsch, Русский, Português. Das Theme folgt dem Host.
 
 ## Entwicklung

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {Session,SESSION_FORMAT_VERSION} from '@deepseek-ai/dsh-session';
+import {createSession,SESSION_FORMAT_VERSION} from './.test-session.mjs';
 import {branchAsAssistant,branchAsUser,familyFromRecords,ownVersionMarker,resolveAttachSession,stopFamilyTurns,VERSION_EVENT} from './core.js';
 import {apply} from './index.js';
 
@@ -62,7 +62,7 @@ add('turn/end',{turn:1,reason:{kind:'completed'}});
 const snapshots={source:{events,session:{id:'source',cwd:'C:\\work'}}};
 let uid=0;const submitted=[];let lastSession;
 const deps={readSession:async id=>{if(!snapshots[id])throw new Error('missing '+id);return snapshots[id];},uuid:()=>`versions-fixture-${++uid}`,
-  create:async q=>{const session=Session.create(q.sessionId,q.seed,{version:SESSION_FORMAT_VERSION,id:q.sessionId,createdAt:1,...q.meta},q.inheritedEventCount);
+  create:async q=>{const session=createSession(q.sessionId,q.seed,{version:SESSION_FORMAT_VERSION,id:q.sessionId,createdAt:1,...q.meta},q.inheritedEventCount);
     lastSession=session;
     return {agent:{session,inbox:{nextTurn:[],nextStep:[]},followup:m=>submitted.push(m)},dispose:async()=>{}};},
   flush:async()=>true};

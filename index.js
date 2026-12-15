@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { foldSurface } from '@deepseek-ai/dsh-session/surface';
+import { foldSurface } from '@deepseek-ai/dsh-session-store';
 import { branchAsAssistant, branchAsUser, locateForRead, locateUser, planRerun, planPreserve, familyFromRecords, ownVersionMarker, stopFamilyTurns } from './core.js';
 export const name = 'last-word';
 export const inject = ['commands', 'tools', 'sessionQuery', 'sessionPersistence', 'agents', 'sessions', 'workspaceRegistry', 'agentPresets'];
@@ -15,7 +15,7 @@ function probe() {
     try { foldSurface([original, replacement]); errors.push('UNEXPECTED_SUCCESS'); }
     catch (e) { errors.push(e.message); }
   }
-  return { runtime: 'current installed @deepseek-ai/dsh-session', mutatedRealSession: false, withoutSources: errors[0], withSources: errors[1], blocked: errors.every(e => e !== 'UNEXPECTED_SUCCESS') };
+  return { runtime: 'current installed @deepseek-ai/dsh-session-store', mutatedRealSession: false, withoutSources: errors[0], withSources: errors[1], blocked: errors.every(e => e !== 'UNEXPECTED_SUCCESS') };
 }
 function makeEditor(ctx) {
   const pending = new Map();
@@ -32,7 +32,7 @@ function makeEditor(ctx) {
       return marker;
     }
     const events = live.snapshotEvents();
-    const key = header.id + ':' + events.length;
+    const key = header.id + ':' + events.length + ':' + (events.at(-1)?.seq ?? -1) + ':' + (events.at(-1)?.time ?? 0);
     const cached = markerCache.get(key);
     if (cached) return cached.marker;
     const marker = ownVersionMarker(events, header.id);
@@ -82,9 +82,14 @@ function makeEditor(ctx) {
       }
 
       if (input.action === 'preview-user') {
-        if (!Number.isSafeInteger(input.turnEndSeq) || input.turnEndSeq < 0) throw new Error('缺少回合坐标 / Missing turn coordinate');
         const snapshot=await ctx.sessionQuery.readSession(sessionId);
-        const plan=planRerun(snapshot,{mode:'retry',turnEndSeq:input.turnEndSeq});
+        let plan;
+        if (typeof input.messageId === 'string' && input.messageId) {
+          plan = planRerun(snapshot,{mode:'edit',messageId:input.messageId});
+        } else {
+          if (!Number.isSafeInteger(input.turnEndSeq) || input.turnEndSeq < 0) throw new Error('缺少回合坐标 / Missing turn coordinate');
+          plan = planRerun(snapshot,{mode:'retry',turnEndSeq:input.turnEndSeq});
+        }
         let preserve;
         try { preserve={ok:true,laterTurns:planPreserve(snapshot.events,plan.end.seq).length}; } catch(e) { preserve={ok:false,error:e.message}; }
         return {ok:true,turn:plan.start.data.turn,text:plan.original,turnEndSeq:plan.end.seq,laterTurns:plan.laterTurns,latest:plan.latest,model:plan.config.model,attachments:plan.user.data.content.filter(b=>b.type==='image'||b.type==='file').length,preserve};
@@ -113,7 +118,7 @@ function makeEditor(ctx) {
         if (old.fingerprint !== fingerprint) throw new Error('Operation ID reused with different content');
         return old.promise;
       }
-      if (pending.size >= 1000) throw new Error('操作记录已满，请重载插件 / Operation cache full');
+      const MAX_PENDING = 200;
       const deps = {
         readSession: id => ctx.sessionQuery.readSession(id),
         create: async request => {
@@ -143,6 +148,7 @@ function makeEditor(ctx) {
         return branchAsAssistant(deps, sessionId, input.messageId, input.text, input.expectedText, signal, input.field || 'text');
       })();
       pending.set(key, { fingerprint, promise });
+      while (pending.size > MAX_PENDING) pending.delete(pending.keys().next().value);
       try { return await promise; } catch (e) { pending.delete(key); throw e; }
     },
   };
